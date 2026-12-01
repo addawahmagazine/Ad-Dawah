@@ -1,6 +1,8 @@
 # আদ দাওয়াহ — Supabase keep-alive
-# ফ্রি প্ল্যানে ৭ দিন কোনো কার্যকলাপ না থাকলে Supabase প্রজেক্ট pause করে দেয়।
-# এই কাজটা প্রতি ৩ দিনে একবার ডাটাবেসে ছোট্ট একটা অনুরোধ পাঠায়, যাতে প্রজেক্ট সক্রিয় থাকে।
+# ফ্রি প্ল্যানে কিছুদিন কোনো কার্যকলাপ না থাকলে Supabase প্রজেক্ট pause করে দেয়।
+# এই কাজটা প্রতিদিন একবার keep_alive() ফাংশন ডেকে ডাটাবেসে ছোট্ট একটা লেখা পাঠায়
+# (শুধু পড়লে কাজ হয়নি — নভেম্বর ২০২৬-এ প্রজেক্ট pause হয়েছিল)। ডাটাবেসের দিক: supabase/schema-6.sql
+# Netlify-র keep-alive ফাংশনও প্রতিদিন একই কাজ করে, আর ব্যর্থ হলে টেলিগ্রামে জানায়।
 # GitHub Actions-এ চলে, Netlify-এর deploy credit খরচ হয় না।
 # ঠিকানা ও key সাইটের assets/config.js থেকেই নেয় — আলাদা কিছু বসাতে হবে না।
 
@@ -8,7 +10,7 @@ name: Supabase keep-alive
 
 on:
   schedule:
-    - cron: "17 3 */3 * *"   # প্রতি ৩ দিনে, বাংলাদেশ সময় সকাল ৯:১৭
+    - cron: "17 3 * * *"     # প্রতিদিন, বাংলাদেশ সময় সকাল ৯:১৭
   workflow_dispatch:          # Actions ট্যাব থেকে হাতেও চালানো যাবে
 
 jobs:
@@ -27,8 +29,8 @@ jobs:
           if [ -z "$URL" ] || [ -z "$KEY" ]; then
             echo "config.js-এ Supabase url/key পাওয়া যায়নি"; exit 1
           fi
-          STATUS=$(curl -s -o /dev/null -w "%{http_code}" \
-            "$URL/rest/v1/article_stats?select=*&limit=1" \
-            -H "apikey: $KEY")
+          STATUS=$(curl -s -o /dev/null -w "%{http_code}" -X POST \
+            "$URL/rest/v1/rpc/keep_alive" \
+            -H "apikey: $KEY" -H "Content-Type: application/json" -d '{}')
           echo "Supabase উত্তর দিয়েছে: $STATUS"
           [ "$STATUS" -lt 400 ] || exit 1
