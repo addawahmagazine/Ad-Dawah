@@ -6,6 +6,11 @@
   command = ""
   functions = "netlify/functions"
 
+# Supabase keep-alive — প্রতিদিন রাত ৯টায় (বাংলাদেশ সময়) নিজে থেকে চলে।
+# ব্যর্থ হলে টেলিগ্রাম গ্রুপে সতর্কবার্তা যায়। বিস্তারিত: netlify/functions/keep-alive.js
+[functions."keep-alive"]
+  schedule = "0 15 * * *"
+
 [[headers]]
   for = "/*"
   [headers.values]
