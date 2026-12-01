@@ -1047,3 +1047,17 @@ html, body{overflow-x:hidden;overflow-x:clip;max-width:100%}
    আগে থেকে ইনস্টল করা) ব্রাউজার নিজে বোল্ড বানায় না — তাই হালকা রেখা দিয়ে মোটা করা হলো। */
 .art__body strong,.art__body b,.qacc__a strong,.qna strong,.ansrow strong{
   font-weight:700;font-synthesis:weight;-webkit-text-stroke:.03em currentColor;paint-order:stroke fill}
+
+/* ---- মেনু সবসময় এক লাইনে (ডেস্কটপ) ----
+   ১১০১–১৪৯৯px চওড়া স্ক্রিনে (যেমন ১৯২০px মনিটর ১৫০% স্কেলে) ১২টি আইটেম
+   ১১৮০px জায়গায় ধরছিল না, তাই "যোগাযোগ" দ্বিতীয় লাইনে চলে যেত।
+   এখন এই রেঞ্জে ফাঁকা জায়গা একটু কম আর লেখা স্ক্রিন অনুযায়ী সামান্য ছোট হয়।
+   চারটি বাংলা ফন্টেই (সুলাইমান লিপি, নোটো সেরিফ, তিরো, হিন্দ শিলিগুড়ি) মেপে দেখা। */
+@media (min-width:1101px){
+  .nav__list{flex-wrap:nowrap;justify-content:space-between;gap:0}
+  .nav__link{white-space:nowrap}
+}
+@media (min-width:1101px) and (max-width:1499px){
+  .nav__link{padding:9px 6px;font-size:clamp(13.5px,1.18vw,15px)}
+  .nav__subtoggle{gap:4px}
+}
