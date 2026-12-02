@@ -237,9 +237,19 @@ function shareURL(kind, url, title){
   return url;
 }
 
+/* লেখার নিজস্ব ঠিকানা — /lekha/<id> (আগে ছিল #/lekha/<id>, যা গুগল আলাদা পাতা ধরত না) */
+const lekhaURL = (id, q) => `${location.origin}/lekha/${id}${q ? '/q' + q : ''}`;
+/* এখন খোলা লেখার আইডি ও প্রশ্ন নম্বর — নতুন ঠিকানা বা পুরনো # লিংক, দুটোই চেনে */
+function lekhaRoute(){
+  const m = location.pathname.match(/^\/lekha\/([^/]+)(?:\/q(\d+))?\/?$/)
+         || location.hash.match(/^#\/lekha\/([^/]+)(?:\/q(\d+))?$/);
+  return m ? { id: decodeURIComponent(m[1]), q: m[2] ? +m[2] : 0 } : null;
+}
+const SITE_TITLE = 'আদ দাওয়াহ — কুরআন ও সুন্নাহর আলোকে পরিচালিত ত্রৈমাসিক ইসলামী পত্রিকা';
+
 function doShare(kind, article){
   if (!article) return;
-  const url = `${location.origin}${location.pathname}#/lekha/${article.id}`;
+  const url = lekhaURL(article.id);
   if (kind === 'copy'){
     navigator.clipboard?.writeText(url).then(() => toast('লিংক কপি হয়েছে')).catch(() => toast('লিংক: ' + url));
     return;
@@ -991,10 +1001,12 @@ function closeModal(){
   $('#modal').hidden = true;
   document.body.style.overflow = '';
   lastFocus?.focus?.();
-  // লেখা বন্ধ করলে ঠিকানা থেকে লেখার লিংকটি সরিয়ে দিই,
+  // লেখা বন্ধ করলে ঠিকানা হোমপেজে ফিরিয়ে দিই,
   // নইলে রিফ্রেশ করলে আবার সেই লেখাটিই খুলে যায়।
-  if (location.hash.startsWith('#/lekha/'))
-    history.replaceState(null, '', location.pathname + location.search);
+  if (lekhaRoute()){
+    history.replaceState(null, '', '/' + location.search);
+    document.title = SITE_TITLE;
+  }
 }
 
 /* লেখার ভেতরে সাজসজ্জা — CMS-এর বোল্ড/ইটালিক/লিংক বোতামগুলো যা লিখে দেয়।
@@ -1104,7 +1116,7 @@ function openArticle(id, q){
   openModal(`
     ${hero}
     ${c.name ? `<p class="art__cat" style="color:${c.color}">${esc(c.name)}</p>` : ''}
-    <h2 class="art__h" id="modalTitle">${esc(a.title)}</h2>
+    <h1 class="art__h" id="modalTitle">${esc(a.title)}</h1>
     <div class="art__meta">
       <span>${esc(authorName(a))}</span>
       <span>${source}</span>
@@ -1120,7 +1132,8 @@ function openArticle(id, q){
       <button class="sbtn" data-share="telegram" data-id="${a.id}">${shareIcon('telegram')} টেলিগ্রাম</button>
       <button class="sbtn" data-share="copy" data-id="${a.id}">${shareIcon('copy')} লিংক কপি</button>
     </div>`);
-  history.replaceState(null, '', `#/lekha/${a.id}${q ? '/q' + q : ''}`);
+  history.replaceState(null, '', `/lekha/${a.id}${q ? '/q' + q : ''}` + location.search);
+  document.title = `${a.title} — আদ দাওয়াহ`;
   window.AD?.bumpView?.(a.id);
   if (q) setTimeout(() => jumpToQ(q, true), 120);   // শেয়ার করা প্রশ্নের লিংকে এলে সরাসরি সেই প্রশ্নে
 }
@@ -1134,16 +1147,16 @@ function jumpToQ(n, flash){
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   box.scrollTo({ top, behavior: still ? 'auto' : 'smooth' });
   if (n && flash){ el.classList.add('qna--flash'); setTimeout(() => el.classList.remove('qna--flash'), 2200); }
-  const id = (location.hash.match(/^#\/lekha\/([^/]+)/) || [])[1];
-  if (id) history.replaceState(null, '', `#/lekha/${id}${n ? '/q' + n : ''}`);
+  const id = lekhaRoute()?.id;
+  if (id) history.replaceState(null, '', `/lekha/${id}${n ? '/q' + n : ''}` + location.search);
 }
 
 /* একটি প্রশ্নের আলাদা লিংক শেয়ার */
 function shareQ(n){
-  const id = (location.hash.match(/^#\/lekha\/([^/]+)/) || [])[1];
+  const id = lekhaRoute()?.id;
   const a = ARTICLES.find(x => x.id === id); if (!a) return;
   const qb = (a.body || []).filter(b => b.type === 'qa')[n - 1]; if (!qb) return;
-  const url = `${location.origin}${location.pathname}#/lekha/${a.id}/q${n}`;
+  const url = lekhaURL(a.id, n);
   const title = `প্রশ্ন: ${qb.question}`;
   if (navigator.share){ navigator.share({ title, text: title, url }).catch(() => {}); return; }
   navigator.clipboard?.writeText(url).then(() => toast('এই প্রশ্নের লিংক কপি হয়েছে')).catch(() => toast('লিংক: ' + url));
@@ -1534,7 +1547,7 @@ let quoteShown = false;
 function showQuote(){
   if (quoteShown) return;
   if (!QUOTES.enabled || !(QUOTES.quotes || []).length) return;
-  if (location.hash.startsWith('#/lekha/')) return;   // সরাসরি লেখার লিংকে এলে দেখাব না
+  if (lekhaRoute()) return;   // সরাসরি লেখার লিংকে এলে দেখাব না
   const q = QUOTES.quotes[Math.floor(Math.random() * QUOTES.quotes.length)];
   // আরবি-বাংলা মিশ্র হলে প্রতিটি অংশ নিজের দিকে বসবে
   $('#qpopText').innerHTML = segments(q.text)
@@ -1778,8 +1791,8 @@ function wireUI(){
     const ishare = e.target.closest('[data-infoshare]');
     if (ishare){
       const g = (ishare.dataset.list === 'graph' ? INFOGRAPHS : INFOGRAPHICS)[+ishare.dataset.i];
-      const url = location.origin + location.pathname +
-        (g.article && ARTICLES.some(a => a.id === g.article) ? `#/lekha/${g.article}` : '#infographics');
+      const url = g.article && ARTICLES.some(a => a.id === g.article)
+        ? lekhaURL(g.article) : location.origin + '/#infographics';
       if (ishare.dataset.infoshare === 'copy'){
         navigator.clipboard?.writeText(`${g.title}${g.sub ? ' — ' + g.sub : ''}\n${url}`).then(() => toast('কার্ডের লেখা কপি হয়েছে'));
       } else {
@@ -1964,9 +1977,14 @@ async function init(){
       AD.onChange(() => { renderAccountUI(); renderVisitStats(); renderArticles(); renderQaHub(); });
     }
 
-    const m = location.hash.match(/^#\/lekha\/([^/]+)(?:\/q(\d+))?$/);
-    if (m) openArticle(m[1], m[2] ? +m[2] : 0);
-    else setTimeout(showQuote, 700);
+    // লেখার ঠিকানা (/lekha/<id>, বা আগে শেয়ার করা পুরনো #/lekha/<id>) হলে লেখাটি খুলি।
+    // না পাওয়া গেলে হোমপেজের ঠিকানায় ফিরি।
+    const r = lekhaRoute();
+    if (r && ARTICLES.some(a => a.id === r.id)) openArticle(r.id, r.q);
+    else {
+      if (r) history.replaceState(null, '', '/' + location.search);
+      setTimeout(showQuote, 700);
+    }
   }catch(err){
     console.error(err);
     loadFailed(err);

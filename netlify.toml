@@ -11,6 +11,13 @@
 [functions."keep-alive"]
   schedule = "0 15 * * *"
 
+# প্রতিটি লেখার নিজস্ব ঠিকানা (/lekha/<id>) — পাতাটি index.html-ই।
+# লেখার শিরোনাম, বিবরণ ও পুরো লেখা বসায় netlify/edge-functions/lekha.js।
+[[redirects]]
+  from = "/lekha/*"
+  to = "/index.html"
+  status = 200
+
 [[headers]]
   for = "/*"
   [headers.values]
