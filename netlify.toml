@@ -18,6 +18,33 @@
   to = "/index.html"
   status = 200
 
+# ছোট ঠিকানা — পত্রিকায় ছাপা QR কোড এগুলোতে যায়। কখনো মুছবেন না।
+# গ্রুপ/চ্যানেলের লিংক বদলালে শুধু "to" বদলান — ছাপা QR আগের মতোই কাজ করবে।
+# status 302 ইচ্ছে করে: 301 দিলে ব্রাউজার পুরনো লিংক মনে রেখে দেয়।
+[[redirects]]
+  from = "/whatsapp"
+  to = "https://chat.whatsapp.com/LMFZHpxCsW87ZJiVRm9C1w"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/telegram"
+  to = "https://t.me/Addawah2"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/facebook"
+  to = "https://www.facebook.com/AdDawahmagazin"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/youtube"
+  to = "https://www.youtube.com/@addawahmagazine"
+  status = 302
+  force = true
+
 [[headers]]
   for = "/*"
   [headers.values]
