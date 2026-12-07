@@ -186,7 +186,7 @@ export function pageHTML(html, a, data){
     image: [image],
     ...(info.author ? { author: { '@type': 'Person', name: info.author } } : {}),
     ...(info.cat?.name ? { articleSection: info.cat.name } : {}),
-    publisher: { '@type': 'Organization', name: 'আদ দাওয়াহ', logo: { '@type': 'ImageObject', url: `${SITE_URL}/assets/logo.svg` } },
+    publisher: { '@type': 'Organization', name: 'আদ দাওয়াহ', logo: { '@type': 'ImageObject', url: `${SITE_URL}/assets/icons/icon-512.png` } },
     ...(info.issue ? { isPartOf: { '@type': 'PublicationIssue', name: info.issue.label, isPartOf: { '@type': 'Periodical', name: 'আদ দাওয়াহ', url: `${SITE_URL}/` } } } : {}),
   };
 

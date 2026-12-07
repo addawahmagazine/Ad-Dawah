@@ -19,20 +19,52 @@
 <meta property="og:image:type" content="image/jpeg">
 <meta name="twitter:card" content="summary_large_image">
 
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="assets/icons/icon-192.png" type="image/png" sizes="192x192">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/solaimanlipi.woff2" crossorigin>
 <link rel="stylesheet" href="assets/styles.css">
 
+<!-- গুগলের জন্য: সাইটের নাম (WebSite), প্রতিষ্ঠান ও লোগো (Organization), পত্রিকা (Periodical) -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Periodical",
-  "name": "আদ দাওয়াহ",
-  "alternateName": "Ad-Dawah",
-  "inLanguage": "bn",
-  "description": "কুরআন ও সুন্নাহর আলোকে পরিচালিত ত্রৈমাসিক ইসলামী পত্রিকা।",
-  "url": "https://addawahglobal.org/",
-  "publisher": { "@type": "Organization", "name": "আদ দাওয়াহ প্রকাশনা" }
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://addawahglobal.org/#website",
+      "name": "আদ দাওয়াহ",
+      "alternateName": ["Ad-Dawah", "Ad Dawah", "আদ-দাওয়াহ"],
+      "url": "https://addawahglobal.org/",
+      "inLanguage": "bn",
+      "publisher": { "@id": "https://addawahglobal.org/#org" }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://addawahglobal.org/#org",
+      "name": "আদ দাওয়াহ",
+      "alternateName": "Ad-Dawah",
+      "url": "https://addawahglobal.org/",
+      "logo": "https://addawahglobal.org/assets/icons/icon-512.png",
+      "email": "addawahmagazine@gmail.com",
+      "sameAs": [
+        "https://www.facebook.com/AdDawahmagazin",
+        "https://www.youtube.com/@addawahmagazine",
+        "https://t.me/Addawah2"
+      ]
+    },
+    {
+      "@type": "Periodical",
+      "@id": "https://addawahglobal.org/#periodical",
+      "name": "আদ দাওয়াহ",
+      "alternateName": "Ad-Dawah",
+      "inLanguage": "bn",
+      "description": "কুরআন ও সুন্নাহর আলোকে পরিচালিত ত্রৈমাসিক ইসলামী পত্রিকা।",
+      "url": "https://addawahglobal.org/",
+      "publisher": { "@id": "https://addawahglobal.org/#org" }
+    }
+  ]
 }
 </script>
 <script>
