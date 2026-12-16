@@ -353,10 +353,14 @@ function renderHero(){
 /* নতুন সংখ্যার স্পটলাইট — site.json-এর spotlight; enabled বন্ধ বা until তারিখ পেরোলে লুকায় */
 function renderSpotlight(){
   const box = $('#spotlight'), s = SITE.spotlight;
+  // ব্যানার চালু থাকলে "ছাপা কপি" অংশ তার ঠিক নিচে (HTML-এ সেভাবেই বসানো);
+  // বন্ধ হলে আগের জায়গায়, হিরোর নিচে, ফিরে যায়
+  const backToHero = () => { const o = $('.order'), h = $('#home'); if (o && h) h.after(o); };
+  if (box.hidden){ backToHero(); return; }          // মেয়াদ শেষ (HTML-এর ছোট স্ক্রিপ্ট লুকিয়েছে)
   if (!s) return;   // কনটেন্ট না পেলে HTML-এ বসানো ব্যানারই থাকে
   const off = !s.enabled || !s.image ||
     (s.until && new Date() > new Date(s.until + 'T23:59:59+06:00'));
-  if (off){ box.hidden = true; return; }
+  if (off){ box.hidden = true; backToHero(); return; }
   box.hidden = false;
   $('#spotImg').src = s.image;
   $('#spotImg').alt = s.title || 'নতুন সংখ্যার প্রচ্ছদ';
