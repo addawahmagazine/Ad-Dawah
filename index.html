@@ -300,6 +300,23 @@
   </div>
 </section>
 
+<!-- ===== নতুন সংখ্যা স্পটলাইট (content/site.json → spotlight; সময় শেষে নিজে লুকিয়ে যায়) ===== -->
+<section class="spot" id="spotlight" hidden aria-label="নতুন সংখ্যা">
+  <div class="wrap spot__in">
+    <figure class="spot__cover"><img id="spotImg" alt="" width="900" height="1180"></figure>
+    <div class="spot__copy">
+      <p class="spot__flag" id="spotFlag"></p>
+      <h2 class="spot__h" id="spotTitle"></h2>
+      <p class="spot__date" id="spotDate"></p>
+      <ul class="spot__list" id="spotList"></ul>
+      <div class="spot__cta">
+        <button class="btn btn--gold btn--lg" id="spotBtn"></button>
+        <a class="btn btn--ghost btn--lg" id="spotLink" href="#" hidden target="_blank" rel="noopener"></a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ===== UPCOMING ISSUE PRE-ORDER ===== -->
 <section class="pre" id="preorder" hidden>
   <div class="wrap pre__in">
@@ -557,6 +574,49 @@
       <h3 id="aboutBoardTitle">সম্পাদনা পরিষদ</h3>
       <dl class="deflist" id="aboutBoard"></dl>
     </aside>
+  </div>
+</section>
+
+<!-- ===== NEW MUSLIM INTERVIEW ===== -->
+<section class="section section--tint" id="nowmuslim">
+  <div class="wrap">
+    <header class="sechead">
+      <h2 class="sechead__h">নও-মুসলিমদের সাক্ষাৎকার</h2>
+      <p class="sechead__p">আপনি কি ইসলাম গ্রহণ করেছেন? ঈমানের পথে আপনার যাত্রার গল্পটা মানুষের সামনে তুলে ধরতে চান? আপনার একটি গল্প হতে পারে অন্য কারও হিদায়াতের কারণ।</p>
+    </header>
+    <div class="fbshare">
+      <div class="fbshare__intro">
+        <h3>সাক্ষাৎকারের তালিকায় নাম লেখান</h3>
+        <p>ফর্মটি পূরণ করুন। আদ দাওয়াহর প্রতিনিধি আপনার সুবিধামতো সময়ে যোগাযোগ করবেন, ইনশাআল্লাহ। আপনার সম্মতি ছাড়া কিছুই প্রকাশ করা হবে না।</p>
+      </div>
+      <form class="form fbshare__form" id="nowmuslimForm" name="nowmuslim" method="POST"
+            data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="nowmuslim">
+        <p hidden><label>এটি খালি রাখুন <input name="bot-field"></label></p>
+        <div class="frow">
+          <label class="fld"><span>আপনার নাম</span><input type="text" name="nam" required placeholder="পূর্ণ নাম"></label>
+          <label class="fld"><span>মোবাইল নাম্বার</span><input type="tel" name="mobile" required inputmode="tel" placeholder="01XXXXXXXXX"></label>
+        </div>
+        <div class="frow">
+          <label class="fld"><span>ইমেইল <em>(না দিলেও চলবে)</em></span><input type="email" name="email" placeholder="you@example.com"></label>
+          <label class="fld"><span>জেলা / এলাকা</span><input type="text" name="thikana" required placeholder="যেমন: ঢাকা, মোহাম্মাদপুর"></label>
+        </div>
+        <div class="frow">
+          <label class="fld"><span>কবে ইসলাম গ্রহণ করেছেন <em>(আনুমানিক)</em></span><input type="text" name="kobe" placeholder="যেমন: ২০২২ সালে"></label>
+          <label class="fld"><span>যোগাযোগের মাধ্যম</span>
+            <select name="madhyom"><option>ফোন কল</option><option>হোয়াটসঅ্যাপ</option><option>ইমেইল</option></select>
+          </label>
+        </div>
+        <label class="fld"><span>আপনার কথা <em>(সংক্ষেপে, না লিখলেও চলবে)</em></span>
+          <textarea name="golpo" rows="4" placeholder="কীভাবে ইসলামের পথে এলেন, সংক্ষেপে লিখতে পারেন।"></textarea></label>
+        <label class="fld fld--check">
+          <input type="checkbox" name="onumoti" value="হ্যাঁ" required>
+          <span>আদ দাওয়াহ আমার সঙ্গে সাক্ষাৎকারের জন্য যোগাযোগ করতে পারে</span>
+        </label>
+        <button class="btn btn--green btn--lg" type="submit">তালিকায় নাম লেখান</button>
+        <p class="form__note" id="nowmuslimNote" role="status"></p>
+      </form>
+    </div>
   </div>
 </section>
 

@@ -503,6 +503,26 @@ collections:
         label: "যোগাযোগ, মূল্য ও পেমেন্ট"
         file: "content/site.json"
         fields:
+          - name: "spotlight"
+            label: "নতুন সংখ্যার হাইলাইট (হোম পাতার ব্যানার)"
+            widget: "object"
+            required: false
+            collapsed: true
+            fields:
+              - { name: "enabled", label: "ব্যানার চালু", widget: "boolean", default: false }
+              - { name: "until", label: "শেষ তারিখ (এরপর নিজে থেকে লুকাবে)", widget: "string", required: false, hint: "বছর-মাস-দিন, যেমন 2027-01-15" }
+              - { name: "flag", label: "ছোট ট্যাগ", widget: "string", required: false }
+              - { name: "title", label: "শিরোনাম", widget: "string", required: false }
+              - { name: "date", label: "সংখ্যার সময়কাল", widget: "string", required: false }
+              - { name: "image", label: "প্রচ্ছদ ছবি", widget: "image", required: false }
+              - name: "topics"
+                label: "মূল বিষয়সমূহ"
+                widget: "list"
+                required: false
+                field: { name: "text", label: "বিষয়", widget: "string" }
+              - { name: "button", label: "বোতামের লেখা", widget: "string", required: false }
+              - { name: "link", label: "দ্বিতীয় বোতামের লিংক (ঐচ্ছিক)", widget: "string", required: false }
+              - { name: "link_text", label: "দ্বিতীয় বোতামের লেখা", widget: "string", required: false }
           - { name: "facebook", required: false, label: "ফেসবুক পেজের লিংক", widget: "string" }
           - { name: "youtube", required: false, label: "ইউটিউব চ্যানেলের লিংক", widget: "string" }
           - { name: "telegram", required: false, label: "টেলিগ্রাম চ্যানেলের লিংক", widget: "string" }

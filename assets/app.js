@@ -350,6 +350,27 @@ function renderHero(){
   $('#heroPdf').onclick  = () => openPdf(issue.id);
 }
 
+/* নতুন সংখ্যার স্পটলাইট — site.json-এর spotlight; enabled বন্ধ বা until তারিখ পেরোলে লুকায় */
+function renderSpotlight(){
+  const box = $('#spotlight'), s = SITE.spotlight;
+  const off = !s || !s.enabled || !s.image ||
+    (s.until && new Date() > new Date(s.until + 'T23:59:59+06:00'));
+  if (off){ box.hidden = true; return; }
+  box.hidden = false;
+  $('#spotImg').src = s.image;
+  $('#spotImg').alt = s.title || 'নতুন সংখ্যার প্রচ্ছদ';
+  $('#spotFlag').textContent = s.flag || 'নতুন সংখ্যা';
+  $('#spotTitle').textContent = s.title || '';
+  $('#spotDate').textContent = s.date || '';
+  $('#spotList').innerHTML = (s.topics || []).map(t => `<li>${esc(t.text ?? t)}</li>`).join('');
+  const b = $('#spotBtn');
+  b.textContent = s.button || 'ছাপা কপি অর্ডার করুন';
+  b.onclick = () => openOrder();
+  const l = $('#spotLink');
+  l.hidden = !s.link;
+  if (s.link){ l.href = s.link; l.textContent = s.link_text || 'আরও জানুন'; }
+}
+
 function renderPreorder(){
   const up = ISSUES.find(i => !i.published && i.preorder);
   const box = $('#preorder');
@@ -1632,6 +1653,7 @@ function renderAll(){
   applySite();
   renderAbout();
   renderHero();
+  renderSpotlight();
   renderPreorder();
   renderFilters();
   renderArticles();
@@ -1923,6 +1945,7 @@ function wireUI(){
   });
   wireForm(qaForm, $('#qaNote'), 'প্রশ্নটি পৌঁছেছে। জবাব প্রস্তুত হলে ইমেইলে জানানো হবে, ইনশাআল্লাহ।');
   wireForm($('#subForm'),   $('#subNote'),   'যুক্ত হয়েছেন। নতুন সংখ্যার খবর ইমেইলে পাবেন।');
+  wireForm($('#nowmuslimForm'), $('#nowmuslimNote'), 'আপনার তথ্য পৌঁছেছে। শিগগিরই যোগাযোগ করা হবে, ইনশাআল্লাহ। জাযাকাল্লাহু খাইরান।');
   wireForm($('#onuvutiForm'), $('#onuvutiNote'), 'আপনার কথা পৌঁছে গেছে। জাযাকাল্লাহু খাইরান।');
   wireForm($('#lekhaForm'), $('#lekhaNote'), 'লেখাটি পৌঁছেছে। সম্পাদনা পরিষদ যাচাই করে ইমেইলে জানাবে, ইনশাআল্লাহ।');
 
@@ -1961,6 +1984,23 @@ function wireUI(){
   addEventListener('scroll', onScroll, { passive:true });
   onScroll();
   toTop.onclick = () => scrollTo({ top:0, behavior:'smooth' });
+
+  // "সাপোর্ট করুন" ভাসমান বোতাম অর্ডার/প্রি-অর্ডার/সাপোর্ট অংশের বোতামের উপর চড়ে বসত —
+  // ওই অংশগুলো ভাসমান বোতামের জায়গায় (পর্দার নিচের ফালিতে) এলে বোতামটি লুকিয়ে যায়
+  const fabGold = $('.fab--gold');
+  const guarded = $$('.order, .pre, #donate');
+  const syncFab = () => {
+    if (!fabGold) return;
+    const lo = innerHeight - 120, hi = innerHeight;
+    const hit = guarded.some(el => {
+      const r = el.getBoundingClientRect();
+      return r.height > 0 && r.top < hi && r.bottom > lo;
+    });
+    fabGold.classList.toggle('fab--away', hit);
+  };
+  addEventListener('scroll', syncFab, { passive:true });
+  addEventListener('resize', syncFab);
+  syncFab();
 }
 
 let started = false;
@@ -1976,6 +2016,20 @@ async function init(){
       await AD.ready;
       AD.onChange(() => { renderAccountUI(); renderVisitStats(); renderArticles(); renderQaHub(); });
     }
+
+    // ছাপা QR-এর ছোট ঠিকানা (/proshno, /likhun, /register) এই hash-এ আসে
+    const shortHash = () => {
+      const h = location.hash;
+      if (h === '#ask' || h === '#write'){
+        setTab('s', h === '#ask' ? 'q' : 'lekha');
+        document.getElementById('submit')?.scrollIntoView();
+      } else if (h === '#register'){
+        history.replaceState(null, '', '/');
+        openAuth('signup');
+      }
+    };
+    shortHash();
+    window.addEventListener('hashchange', shortHash);
 
     // লেখার ঠিকানা (/lekha/<id>, বা আগে শেয়ার করা পুরনো #/lekha/<id>) হলে লেখাটি খুলি।
     // না পাওয়া গেলে হোমপেজের ঠিকানায় ফিরি।
