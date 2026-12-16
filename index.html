@@ -25,6 +25,7 @@
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/solaimanlipi.woff2" crossorigin>
 <link rel="stylesheet" href="assets/styles.css">
+<link rel="preload" as="image" href="/uploads/y1n5-cover.jpg">
 
 <!-- গুগলের জন্য: সাইটের নাম (WebSite), প্রতিষ্ঠান ও লোগো (Organization), পত্রিকা (Periodical) -->
 <script type="application/ld+json">
@@ -274,6 +275,27 @@
 
 <main id="main">
 
+<!-- ===== নতুন সংখ্যা স্পটলাইট =====
+     পাতা খুলতেই দেখা যাওয়ার জন্য সরাসরি HTML-এ বসানো। content/site.json → spotlight বদলালে
+     app.js (renderSpotlight) লেখা হালনাগাদ করে, বন্ধ বা মেয়াদ শেষ হলে লুকিয়ে ফেলে।
+     নিচের লেখা ও until তারিখ বদলালে site.json-এর সঙ্গে মিলিয়ে রাখুন। -->
+<section class="spot" id="spotlight" data-until="2027-01-15" aria-label="নতুন সংখ্যা">
+  <div class="wrap spot__in">
+    <figure class="spot__cover"><img id="spotImg" src="/uploads/y1n5-cover.jpg" alt="আদ দাওয়াহ — সংখ্যা ৫" width="900" height="1179" fetchpriority="high"></figure>
+    <div class="spot__copy">
+      <p class="spot__flag" id="spotFlag">নতুন সংখ্যা প্রকাশিত হয়েছে</p>
+      <h2 class="spot__h" id="spotTitle">আদ দাওয়াহ — সংখ্যা ৫</h2>
+      <p class="spot__date" id="spotDate">ডিসেম্বর–ফেব্রুয়ারি ২০২৬/২৭ ॥ জমা. সানি–রমাদান ১৪৪৮</p>
+      <ul class="spot__list" id="spotList"><li>দাওয়াহ: উম্মাহর হারানো আমানত</li><li>বিশ্ব বিখ্যাত দায়ী কালিম সিদ্দিকী হাফি.</li><li>সালমান নদবী হাফি.-এর সাক্ষাৎকার</li><li>নওমুসলিমের ঈমান জাগানিয়া সাক্ষাৎকার</li><li>অদ্বৈত কুমার থেকে আব্দুল্লাহর সফর</li><li>হাদিসের আলোকে দাওয়াহ</li><li>খ্রিস্টবাদের মৌলিক দর্শন</li><li>আদর্শ দায়ী আব্দুর রহমান আস-সুমাইত</li><li>হিজবুত তাওহীদ কেন বিপদজনক</li><li>দাওয়াহ বিষয়ক প্রশ্নোত্তর</li></ul>
+      <div class="spot__cta">
+        <button class="btn btn--gold btn--lg" id="spotBtn" type="button">ছাপা কপি অর্ডার করুন</button>
+        <a class="btn btn--ghost btn--lg" id="spotLink" href="#" hidden target="_blank" rel="noopener"></a>
+      </div>
+    </div>
+  </div>
+</section>
+<script>(function(){var s=document.getElementById('spotlight'),u=s&&s.dataset.until;if(u&&new Date()>new Date(u+'T23:59:59+06:00'))s.hidden=true;})();</script>
+
 <!-- ===== HERO ===== -->
 <section class="hero" id="home">
   <div class="hero__pattern" aria-hidden="true"></div>
@@ -297,23 +319,6 @@
       <div class="cover" id="heroCover"></div>
       <figcaption class="cover__cap" id="heroCoverCap"></figcaption>
     </figure>
-  </div>
-</section>
-
-<!-- ===== নতুন সংখ্যা স্পটলাইট (content/site.json → spotlight; সময় শেষে নিজে লুকিয়ে যায়) ===== -->
-<section class="spot" id="spotlight" hidden aria-label="নতুন সংখ্যা">
-  <div class="wrap spot__in">
-    <figure class="spot__cover"><img id="spotImg" alt="" width="900" height="1180"></figure>
-    <div class="spot__copy">
-      <p class="spot__flag" id="spotFlag"></p>
-      <h2 class="spot__h" id="spotTitle"></h2>
-      <p class="spot__date" id="spotDate"></p>
-      <ul class="spot__list" id="spotList"></ul>
-      <div class="spot__cta">
-        <button class="btn btn--gold btn--lg" id="spotBtn"></button>
-        <a class="btn btn--ghost btn--lg" id="spotLink" href="#" hidden target="_blank" rel="noopener"></a>
-      </div>
-    </div>
   </div>
 </section>
 

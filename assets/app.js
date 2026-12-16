@@ -353,7 +353,8 @@ function renderHero(){
 /* নতুন সংখ্যার স্পটলাইট — site.json-এর spotlight; enabled বন্ধ বা until তারিখ পেরোলে লুকায় */
 function renderSpotlight(){
   const box = $('#spotlight'), s = SITE.spotlight;
-  const off = !s || !s.enabled || !s.image ||
+  if (!s) return;   // কনটেন্ট না পেলে HTML-এ বসানো ব্যানারই থাকে
+  const off = !s.enabled || !s.image ||
     (s.until && new Date() > new Date(s.until + 'T23:59:59+06:00'));
   if (off){ box.hidden = true; return; }
   box.hidden = false;
