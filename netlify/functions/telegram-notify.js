@@ -18,6 +18,7 @@ const FORM_NAMES = {
   order:     '📦 নতুন বই অর্ডার',
   onuvuti:   '💬 পাঠকের অনুভূতি',
   jiggasha:  '❓ নতুন প্রশ্ন',
+  nowmuslim: '🎙 নও-মুসলিম সাক্ষাৎকারের নতুন আবেদন',
 };
 
 /* ঘরের ইংরেজি নামগুলো বাংলায় দেখাই */
@@ -29,6 +30,7 @@ const FIELD_NAMES = {
   onumoti: 'প্রকাশের অনুমতি', thikana: 'ঠিকানা', songkha: 'সংখ্যা',
   poriman: 'পরিমাণ',     payment: 'পেমেন্ট',   trxid: 'ট্রানজেকশন',
   note: 'মন্তব্য',        topic: 'বিষয়',
+  kobe: 'ইসলাম গ্রহণ', madhyom: 'যোগাযোগের মাধ্যম', golpo: 'গল্প', bishoy: 'বিষয়', proshno: 'প্রশ্ন',
 };
 
 const escapeHtml = s => String(s)

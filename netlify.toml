@@ -45,6 +45,31 @@
   status = 302
   force = true
 
+# ছাপা পোস্টারের QR — পোস্টার ও লিফলেটে ছাপা, তাই এগুলোও মুছবেন না।
+[[redirects]]
+  from = "/nowmuslim"
+  to = "/#nowmuslim"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/proshno"
+  to = "/#ask"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/likhun"
+  to = "/#write"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/register"
+  to = "/#register"
+  status = 302
+  force = true
+
 [[headers]]
   for = "/*"
   [headers.values]
